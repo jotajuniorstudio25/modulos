@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Painel Rádio Serenata</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#111;
+color:white;
+}
+
+header{
+background:#d9a300;
+color:#111;
+padding:25px;
+text-align:center;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+padding:20px;
+}
+
+.box{
+background:#222;
+padding:20px;
+border-radius:10px;
+margin-bottom:20px;
+}
+
+input,textarea{
+
+width:100%;
+padding:10px;
+margin:8px 0;
+border:none;
+border-radius:5px;
+box-sizing:border-box;
+
+}
+
+
+button{
+
+padding:10px 15px;
+border:0;
+border-radius:5px;
+cursor:pointer;
+font-weight:bold;
+margin:5px;
+
+}
+
+
+.salvar{
+background:#ffcc33;
+}
+
+.editar{
+background:#2980ff;
+color:white;
+}
+
+.apagar{
+background:#d63031;
+color:white;
+}
+
+
+.item{
+
+background:#181818;
+padding:15px;
+margin-top:10px;
+border-left:5px solid #ffcc33;
+border-radius:8px;
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+<h1>🎙 Painel Rádio Serenata</h1>
+
+<p>Gerenciamento da Programação</p>
+
+</header>
+
+
+
+<div class="container">
+
+
+<div class="box">
+
+
+<h2>Cadastrar / Editar Programa</h2>
+
+
+<input id="horario" placeholder="Horário">
+
+<input id="periodo" placeholder="Período">
+
+<input id="programa" placeholder="Nome do Programa">
+
+<input id="locutor" placeholder="Locutor">
+
+
+<textarea id="descricao" placeholder="Descrição"></textarea>
+
+
+
+<button class="salvar" onclick="salvarPrograma()">
+
+Salvar
+
+</button>
+
+
+
+</div>
+
+
+
+<div class="box">
+
+<h2>Programação Atual</h2>
+
+
+<div id="lista"></div>
+
+
+</div>
+
+
+</div>
+
+
+
+
+<script src="dados.js"></script>
+
+
+<script>
+
+
+let listaProgramas = [...programacao];
+
+
+let editando = -1;
+
+
+
+function mostrar(){
+
+
+let lista=document.getElementById("lista");
+
+lista.innerHTML="";
+
+
+listaProgramas.forEach((p,index)=>{
+
+
+lista.innerHTML += `
+
+
+<div class="item">
+
+
+<b>${p.horario} - ${p.programa}</b>
+
+<br>
+
+Locutor: ${p.locutor}
+
+<br>
+
+Período: ${p.periodo}
+
+<br><br>
+
+${p.descricao}
+
+
+<br>
+
+
+<button class="editar" onclick="editar(${index})">
+
+Editar
+
+</button>
+
+
+<button class="apagar" onclick="apagar(${index})">
+
+Excluir
+
+</button>
+
+
+</div>
+
+
+`;
+
+
+});
+
+
+}
+
+
+
+
+function salvarPrograma(){
+
+
+
+let novo={
+
+
+horario:horario.value,
+
+periodo:periodo.value,
+
+programa:programa.value,
+
+locutor:locutor.value,
+
+descricao:descricao.value
+
+
+};
+
+
+
+if(editando == -1){
+
+listaProgramas.push(novo);
+
+}else{
+
+listaProgramas[editando]=novo;
+
+editando=-1;
+
+}
+
+
+
+localStorage.setItem(
+
+"programacaoSerenata",
+
+JSON.stringify(listaProgramas)
+
+);
+
+
+
+limpar();
+
+mostrar();
+
+
+alert("Programa salvo!");
+
+
+
+}
+
+
+
+
+
+function editar(i){
+
+
+let p=listaProgramas[i];
+
+
+horario.value=p.horario;
+
+periodo.value=p.periodo;
+
+programa.value=p.programa;
+
+locutor.value=p.locutor;
+
+descricao.value=p.descricao;
+
+
+editando=i;
+
+
+}
+
+
+
+
+function apagar(i){
+
+
+if(confirm("Deseja excluir este programa?")){
+
+
+listaProgramas.splice(i,1);
+
+
+localStorage.setItem(
+
+"programacaoSerenata",
+
+JSON.stringify(listaProgramas)
+
+);
+
+
+mostrar();
+
+
+}
+
+
+}
+
+
+
+
+function limpar(){
+
+
+horario.value="";
+
+periodo.value="";
+
+programa.value="";
+
+locutor.value="";
+
+descricao.value="";
+
+
+}
+
+
+
+mostrar();
+
+
+</script>
+
+
+</body>
+
+</html>
